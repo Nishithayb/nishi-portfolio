@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --color-canvas: #050816;
+  --color-panel: #101429;
+  --color-ink: #f5f5fc;
+  --color-muted: #b0b7d0;
+  --color-line: #303750;
+  --color-accent: #c4a8ff;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink;
+  }
+
+  ::selection {
+    @apply bg-accent text-canvas;
+  }
+
+  dialog {
+    transition: opacity 220ms ease, translate 260ms ease, display 260ms allow-discrete, overlay 260ms allow-discrete;
+    opacity: 0;
+    translate: 0 14px;
+  }
+
+  dialog[open] {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  dialog::backdrop {
+    opacity: 0;
+    transition: opacity 220ms ease, display 260ms allow-discrete, overlay 260ms allow-discrete;
+  }
+
+  dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      translate: 0 14px;
+    }
+
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  @media (min-width: 560px) and (max-width: 767px) {
+    .career-layout {
+      grid-template-columns: minmax(0, .72fr) minmax(0, 1.55fr);
+      column-gap: 1.5rem;
+    }
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
